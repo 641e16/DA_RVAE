@@ -1,0 +1,61 @@
+name: basicvae_cross_all_subject
+description: Configuration for MI-BCI data augmentation using Riemannian VAE
+
+device: cuda  # cuda or cpu (haven't tested on cuda yet)
+
+model:
+  model_type: basicvae  # rvae basicvae
+  n_channels: 13 # 3 or 13
+  latent_dim: 64
+  seed: 11
+  class_specific: true  # train separate models per class
+
+training:
+  epochs: 100
+  batch_size: 128 # 128 -> bigger sizes cause more numerical instability!!! 
+  early_stopping_patience: 30
+  beta_start: 0.0001 # 0.0001
+  beta_end: 0.2 #0.05
+  gamma: 0.035
+
+
+data:
+  dataset: BNCI2015_001 #BNCI2014_004 #BNCI2015_001
+  seed: 11
+  test_size: 0.2
+  n_splits: 5
+  paradigm: MI  # Motor Imagery paradigm
+  fmin: 8.0 # 8
+  fmax: 30.0 # 30
+  tmin: 4 # 3 or 4
+  tmax: 8 # 5 -> 7 or 8
+  n_classes: 2 
+  subjects: []  # empty list just means all subjects
+
+
+alignment:
+  enabled: true
+  epsilon: 1e-6  # numerical stability parameter
+
+generator:
+  generator_types: ["prior", "posterior"] # posterior
+  n_samples_per_class: 5000
+  n_synthetic_per_real: 5
+  diversity_scale: 1
+
+
+evaluation:
+  eval_type: loso  # loso, within_subject
+  classifiers: 
+    - mdm
+    - knn
+    - svc
+  test_size: 0.2
+  n_splits: 5
+  save_results: true
+  visualize_fold: 1
+
+
+paths:
+  data_dir: ./data
+  results_base_dir: ./results

@@ -1,0 +1,55 @@
+alignment:
+  enabled: true
+  epsilon: 1e-6
+data:
+  dataset: BNCI2015_001
+  fmax: 30.0
+  fmin: 8.0
+  n_classes: 2
+  n_splits: 5
+  paradigm: MI
+  seed: 11
+  subjects: []
+  test_size: 0.2
+  tmax: 8
+  tmin: 4
+description: Configuration for MI-BCI data augmentation using Riemannian VAE
+device: cuda
+evaluation:
+  classifiers:
+  - mdm
+  - knn
+  - svc
+  eval_type: loso
+  n_splits: 5
+  save_results: true
+  test_size: 0.2
+  visualize_fold: 1
+generator:
+  diversity_scale: 1
+  generator_types:
+  - prior
+  - posterior
+  n_samples_per_class: 5000
+  n_synthetic_per_real: 5
+model:
+  class_specific: true
+  latent_dim: 64
+  model_type: basicvae
+  n_channels: 13
+  seed: 11
+name: basicvae_cross_all_subject
+paths:
+  _experiment_dir: ./results/basicvae_cross_all_subject
+  _models_dir: ./results/basicvae_cross_all_subject/models
+  _results_dir: ./results/basicvae_cross_all_subject/results_data
+  _visualizations_dir: ./results/basicvae_cross_all_subject/visualizations
+  data_dir: ./data
+  results_base_dir: ./results
+training:
+  batch_size: 128
+  beta_end: 0.2
+  beta_start: 0.0001
+  early_stopping_patience: 30
+  epochs: 100
+  gamma: 0.035

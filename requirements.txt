@@ -1,0 +1,9 @@
+torch
+moabb
+pyriemann
+seaborn
+numpy
+scikit-learn
+braindecode
+umap-learn
+scienceplots
